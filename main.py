@@ -135,7 +135,11 @@ def solve_case(items, W):
         return dp_val(items, W, total_v)
     if cost_cap <= 2000000:
         return dp_cap(items, W)
-    return frontier(items, W)
+    # Frontier fallback: frontier() returns the Pareto states, not the
+    # answer, so take the best value (the states are sorted by weight
+    # with strictly increasing values, so this is the max value).
+    f = frontier(items, W)
+    return max(v for _, v in f)
 
 
 def main():
